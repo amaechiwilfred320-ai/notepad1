@@ -1,35 +1,28 @@
-
 [app]
-
+# NoteLock Android application settings
 title = NoteLock
 package.name = notelock
 package.domain = org.notelock
 
 source.dir = .
-source.include_exts = py,png,jpg,jpeg,kv,atlas,txt,json,mp3,wav,m4a,pdf
+source.include_exts = py,kv,png,jpg,jpeg,txt
 
 version = 1.0
-
-requirements = python3,kivy
+requirements = python3,kivy,reportlab,pyjnius
 
 orientation = portrait
 fullscreen = 0
 
-icon.filename = icon.png
+# App icon (keep notelock_icon.png beside this file)
+icon.filename = ./notelock_icon.png
 
-android.permissions = INTERNET
+# Microphone and internet access for speech recognition
+android.permissions = RECORD_AUDIO,INTERNET
 
-android.api = 34
 android.minapi = 23
-android.ndk = 25b
-
-android.archs = arm64-v8a
-
-android.accept_sdk_license = True
-
-p4a.branch = master
+android.api = 35
+android.archs = arm64-v8a,armeabi-v7a
 
 [buildozer]
-
 log_level = 2
 warn_on_root = 1
